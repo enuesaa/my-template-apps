@@ -3,14 +3,16 @@
 	"version": "0.0.0",
 	"private": true,
 	"scripts": {
-		"deploy": "wrangler deploy",
-		"delete": "wrangler delete",
-		"gen": "wrangler types"
+		"deploy": "cf deploy",
+		"delete": "cf workers delete",
+		"gen": "cf workers types"
 	},
 	"devDependencies": {
+		"@cloudflare/vite-plugin": "^2.2.0",
 		"@cloudflare/vitest-plugin": "^1.13.0",
 		"@types/node": "^26.6.12",
+		"cf": "^1.1.0",
 		"typescript": "^5.9.3",
-		"wrangler": "^4.176.0"
+		"vite": "^8.4.4"
 	}
 }
