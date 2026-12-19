@@ -1,5 +1,6 @@
-import { PUBLIC_API_ENDPOINT_BASE } from '$env/static/public'
 import { createMutation, getQueryClientContext } from '@tanstack/svelte-query'
+
+const PUBLIC_API_ENDPOINT_BASE = import.meta.env.VITE_API_ENDPOINT_BASE
 
 export type MutateOptions = {
 	headers: {
