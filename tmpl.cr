@@ -7,12 +7,12 @@ VERSION = {{ env("VERSION") || "unknown" }}
 OptionParser.parse do |p|
   p.banner = "tmpl"
 
-  p.on("-v", "--version", "Show version") do
+  p.on("--version", "Show version") do
     puts "tmpl #{VERSION}"
     exit
   end
 
-  p.on("-h", "--help", "Show help message") do
+  p.on("--help", "Show help message") do
     puts p
     exit
   end

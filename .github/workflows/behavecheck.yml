@@ -1,0 +1,15 @@
+name: behavecheck
+
+on:
+  schedule:
+    - cron: '0 0 * * 3' # 木曜朝9時(JST)
+  workflow_dispatch:
+
+jobs:
+  behavecheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: crystal-lang/install-crystal@v1
+      - run: crystal run behavecheck.cr | tee -a "$GITHUB_STEP_SUMMARY"

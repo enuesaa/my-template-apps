@@ -80,21 +80,28 @@ def print_report(results : Array(Result))
   end
 end
 
+VERSION = {{ env("VERSION") || "unknown" }}
 base = nil.as(String?)
 
-OptionParser.parse do |parser|
-  parser.banner = "Usage: behavecheck [options]"
+OptionParser.parse do |p|
+  p.banner = "Usage: behavecheck [options]"
 
-  parser.on("--base=BRANCH", "Verify only directories changed against BRANCH (e.g. origin/main)") do |branch|
+  p.on("--base=BRANCH", "Verify only directories changed against BRANCH (e.g. origin/main)") do |branch|
     base = branch
   end
-  parser.on("--help", "Show help message") do
-    puts parser
+
+  p.on("--help", "Show help message") do
+    puts p
     exit
   end
 
-  parser.invalid_option do |flag|
-    abort "behavecheck: unknown option #{flag}\n\n#{parser}"
+  p.on("--version", "Show version") do
+    puts "behavecheck #{VERSION}"
+    exit
+  end
+
+  p.invalid_option do |flag|
+    abort "behavecheck: unknown option #{flag}\n\n#{p}"
   end
 end
 

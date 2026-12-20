@@ -3,11 +3,10 @@ name: ci
 on:
   push:
     branches:
-      - '**'
-  workflow_dispatch:
+      - main
 
 jobs:
-  build:
+  tmpl:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
@@ -19,7 +18,8 @@ jobs:
   behavecheck:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
 
-      - uses: crystal-lang/install-crystal@v1
-      - run: crystal run behavecheck.cr | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: crystal-lang/install-crystal@v1.9.5
+      - run: crystal build behavecheck.cr --release --no-debug
+      - run: ./behavecheck --version
