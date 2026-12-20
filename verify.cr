@@ -71,12 +71,15 @@ def print_report(results : Array(Result))
   end
 end
 
-OptionParser.parse do |parser|
-  parser.banner = "Usage: verify [options] [base]\n\n" \
-                  "Verify that each directory (pnpm / docker compose) still builds and starts.\n" \
-                  "With [base] (e.g. origin/main), only directories changed against it are verified."
+base = nil.as(String?)
 
-  parser.on("-h", "--help", "Show help message") do
+OptionParser.parse do |parser|
+  parser.banner = "Usage: verify [options]"
+
+  parser.on("--base=BRANCH", "Verify only directories changed against BRANCH (e.g. origin/main)") do |branch|
+    base = branch
+  end
+  parser.on("--help", "Show help message") do
     puts parser
     exit
   end
@@ -86,8 +89,8 @@ OptionParser.parse do |parser|
   end
 end
 
-base = ARGV.first?
-directories = base ? changed_directories(base) : candidate_directories
+base_branch = base
+directories = base_branch ? changed_directories(base_branch) : candidate_directories
 results = directories.sort.flat_map { |directory| checks_for(directory) }.map { |check| execute(check) }
 
 print_report(results)

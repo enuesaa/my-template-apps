@@ -17,7 +17,7 @@ jobs:
           fetch-depth: 0
 
       - uses: crystal-lang/install-crystal@v1
-      - run: crystal run verify.cr -- origin/${{ github.base_ref }} | tee report.md
+      - run: crystal run verify.cr -- --base origin/${{ github.base_ref }} | tee report.md
 
       - if: always()
         env:
