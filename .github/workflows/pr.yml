@@ -7,9 +7,9 @@ jobs:
   behavecheck:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4.4.0
         with:
           fetch-depth: 0
 
-      - uses: crystal-lang/install-crystal@v1
+      - uses: crystal-lang/install-crystal@v1.10.0
       - run: crystal run behavecheck.cr -- --base origin/${{ github.base_ref }} | tee -a "$GITHUB_STEP_SUMMARY"
