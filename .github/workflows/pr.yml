@@ -1,11 +1,7 @@
 name: pr
 
 on:
-  pull_request_target:
-
-permissions:
-  contents: read
-  pull-requests: write
+  pull_request:
 
 jobs:
   behavecheck:
@@ -13,13 +9,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 0
 
       - uses: crystal-lang/install-crystal@v1
-      - run: crystal run behavecheck.cr -- --base origin/${{ github.base_ref }} | tee report.md
-
-      - if: always()
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh pr comment ${{ github.event.pull_request.number }} --body-file report.md --edit-last --create-if-none
+      - run: crystal run behavecheck.cr -- --base origin/${{ github.base_ref }} | tee -a "$GITHUB_STEP_SUMMARY"
