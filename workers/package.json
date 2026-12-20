@@ -4,9 +4,10 @@
 	"type": "module",
 	"private": true,
 	"scripts": {
+		"gen": "cf workers types",
 		"deploy": "cf deploy",
 		"delete": "cf workers delete",
-		"gen": "cf workers types"
+		"build": "cf workers types && cf deploy --dry-run"
 	},
 	"devDependencies": {
 		"@cloudflare/vitest-plugin": "^1.13.0",
