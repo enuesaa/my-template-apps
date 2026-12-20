@@ -1,12 +1,5 @@
-# my-nextjs-template
-A Next.js Pages Router app template.
-
+# nextjs
 ## Stack
-- Next.js v16 Pages Router
+- Next.js v16 App Router
 - tailwindcss
 - Prettier
-
-### How to use
-```bash
-pnpm create next-app -e https://github.com/enuesaa/my-nextjs-template
-```
