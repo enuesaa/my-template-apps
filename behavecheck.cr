@@ -46,8 +46,13 @@ def changed_directories(base : String) : Array(String)
   diff.lines.map { |path| path.split("/").first }.uniq.select { |name| File.directory?(name) }
 end
 
+GREEN = "\e[32m"
+RED   = "\e[31m"
+CYAN  = "\e[36m"
+RESET = "\e[0m"
+
 def execute(check : Check) : Result
-  prefix = "#{check.directory} | "
+  prefix = "#{CYAN}#{check.directory} |#{RESET} "
   STDERR.puts "#{prefix}RUN #{check.command}"
   log = IO::Memory.new
   process = Process.new("{ #{check.script}; } 2>&1", shell: true, chdir: check.directory, output: Process::Redirect::Pipe)
@@ -56,7 +61,8 @@ def execute(check : Check) : Result
     STDERR.puts "#{prefix}#{line}"
   end
   passed = process.wait.success?
-  STDERR.puts "#{prefix}#{passed ? "PASS" : "FAIL"} #{check.command}"
+  color = passed ? GREEN : RED
+  STDERR.puts "#{prefix}#{color}#{passed ? "PASS" : "FAIL"}#{RESET} #{check.command}"
   Result.new(check, passed, log.to_s)
 end
 
