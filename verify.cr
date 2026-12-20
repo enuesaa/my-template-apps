@@ -30,6 +30,11 @@ def candidate_directories : Array(String)
   Dir.children(".").select { |name| File.directory?(name) && !name.starts_with?(".") && name != "node_modules" }
 end
 
+def changed_directories(base : String) : Array(String)
+  diff = `git diff --name-only #{base}...HEAD`
+  diff.lines.map { |path| path.split("/").first }.uniq.select { |name| File.directory?(name) }
+end
+
 def execute(check : Check) : Result
   STDERR.puts "RUN  #{check.kind} #{check.directory}"
   log = IO::Memory.new
@@ -59,7 +64,8 @@ def print_report(results : Array(Result))
   end
 end
 
-directories = ARGV.empty? ? candidate_directories : ARGV
+base = ARGV.first?
+directories = base ? changed_directories(base) : candidate_directories
 results = directories.sort.flat_map { |directory| checks_for(directory) }.map { |check| execute(check) }
 
 print_report(results)
