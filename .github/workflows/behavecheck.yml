@@ -1,4 +1,4 @@
-name: verify-templates
+name: behavecheck
 
 on:
   pull_request_target:
@@ -8,7 +8,7 @@ permissions:
   pull-requests: write
 
 jobs:
-  verify:
+  behavecheck:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -17,7 +17,7 @@ jobs:
           fetch-depth: 0
 
       - uses: crystal-lang/install-crystal@v1
-      - run: crystal run verify.cr -- --base origin/${{ github.base_ref }} | tee report.md
+      - run: crystal run behavecheck.cr -- --base origin/${{ github.base_ref }} | tee report.md
 
       - if: always()
         env:
