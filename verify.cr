@@ -1,3 +1,5 @@
+require "option_parser"
+
 record Check, directory : String, kind : String, script : String
 record Result, check : Check, passed : Bool, log : String
 
@@ -36,11 +38,16 @@ def changed_directories(base : String) : Array(String)
 end
 
 def execute(check : Check) : Result
-  STDERR.puts "RUN  #{check.kind} #{check.directory}"
+  prefix = "#{check.directory} | "
+  STDERR.puts "#{prefix}RUN #{check.kind}"
   log = IO::Memory.new
-  tee = IO::MultiWriter.new(log, STDERR)
-  passed = Process.run(check.script, shell: true, chdir: check.directory, output: tee, error: tee).success?
-  STDERR.puts "#{passed ? "PASS" : "FAIL"} #{check.kind} #{check.directory}"
+  process = Process.new("{ #{check.script}; } 2>&1", shell: true, chdir: check.directory, output: Process::Redirect::Pipe)
+  process.output.each_line do |line|
+    log.puts line
+    STDERR.puts "#{prefix}#{line}"
+  end
+  passed = process.wait.success?
+  STDERR.puts "#{prefix}#{passed ? "PASS" : "FAIL"} #{check.kind}"
   Result.new(check, passed, log.to_s)
 end
 
@@ -61,6 +68,21 @@ def print_report(results : Array(Result))
     puts result.log.lines.last(LOG_TAIL_LINES).join("\n")
     puts "```"
     puts "</details>"
+  end
+end
+
+OptionParser.parse do |parser|
+  parser.banner = "Usage: verify [options] [base]\n\n" \
+                  "Verify that each directory (pnpm / docker compose) still builds and starts.\n" \
+                  "With [base] (e.g. origin/main), only directories changed against it are verified."
+
+  parser.on("-h", "--help", "Show help message") do
+    puts parser
+    exit
+  end
+
+  parser.invalid_option do |flag|
+    abort "verify: unknown option #{flag}\n\n#{parser}"
   end
 end
 
