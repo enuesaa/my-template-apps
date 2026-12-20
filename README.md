@@ -7,10 +7,10 @@ My template apps
 - SvelteKit App
 - Cloudflare Workers App
 
-## tmpl
+## create
 A CLI for creating apps.
 
 ```bash
-brew install enuesaa/tap/tmpl
-tmpl nextjs .
+brew install enuesaa/tap/create
+create nextjs .
 ```

@@ -1,14 +1,14 @@
 require "option_parser"
-require "./tmpllib"
-require "./tmplprompt"
+require "./createlib"
+require "./createprompt"
 
 VERSION = {{ env("VERSION") || "unknown" }}
 
 OptionParser.parse do |p|
-  p.banner = "tmpl"
+  p.banner = "create"
 
   p.on("--version", "Show version") do
-    puts "tmpl #{VERSION}"
+    puts "create #{VERSION}"
     exit
   end
 
@@ -18,12 +18,12 @@ OptionParser.parse do |p|
   end
 
   p.invalid_option do |flag|
-    abort "tmpl: unknown option #{flag}\n\n#{p}"
+    abort "create: unknown option #{flag}\n\n#{p}"
   end
 end
 
 names = extract_template_names()
-abort "tmpl: no templates found" if names.empty?
+abort "create: no templates found" if names.empty?
 
 name = ARGV.shift? || select_prompt(names)
 dest = ARGV.shift? || input_prompt("output", "./")

@@ -19,11 +19,11 @@ end
 def expand(name : String, dest : String)
   prefix = "#{name}/"
   targets = ENTRIES.select { |e| e.path.starts_with?(prefix) }
-  abort "tmpl: template '#{name}' not found" if targets.empty?
+  abort "create: template '#{name}' not found" if targets.empty?
 
   targets.each do |e|
     sub = e.path.lchop(prefix)
-    abort "tmpl: unsafe path #{sub}" if sub.split("/").includes?("..")
+    abort "create: unsafe path #{sub}" if sub.split("/").includes?("..")
     path = File.join(dest, sub)
 
     Dir.mkdir_p(File.dirname(path))

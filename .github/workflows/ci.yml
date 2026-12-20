@@ -6,14 +6,14 @@ on:
       - main
 
 jobs:
-  tmpl:
+  create:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
 
       - uses: crystal-lang/install-crystal@v1.9.5
-      - run: crystal build tmpl.cr --release --no-debug
-      - run: ./tmpl --version
+      - run: crystal build create.cr --release --no-debug
+      - run: ./create --version
 
   behavecheck:
     runs-on: ubuntu-latest
